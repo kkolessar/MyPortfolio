@@ -1,0 +1,332 @@
+/* Fullscreen Page Setup */
+html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background-color: #fce8f2;
+    font-family: 'Varela Round', sans-serif;
+    cursor: none;
+}
+
+button, a, input, select {
+    cursor: none !important;
+}
+
+/* --- Custom Hand Cursor --- */
+.custom-cursor {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 36px;
+    height: 36px;
+    pointer-events: none;
+    z-index: 9999;
+    transform: translate(-15%, -10%);
+}
+
+.cursor-pointer-icon {
+    width: 100%;
+    height: 100%;
+    background: url('images/cursor.png') no-repeat center center;
+    background-size: contain;
+    border: none;
+    border-radius: 0;
+    transform: none;
+    box-shadow: none;
+}
+
+/* Custom cursor hover state */
+.custom-cursor.hover-state .cursor-pointer-icon {
+    background: url('images/cursor-hover.png') no-repeat center center;
+    background-size: contain;
+}
+
+/* Main Profile Plaza / Channel Container */
+.profile-channel-container {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    background-color: #fce8f2;
+    background-image: 
+        linear-gradient(30deg, #fae1ef 12%, transparent 12.5%, transparent 87%, #fae1ef 87.5%, #fae1ef),
+        linear-gradient(150deg, #fae1ef 12%, transparent 12.5%, transparent 87%, #fae1ef 87.5%, #fae1ef),
+        linear-gradient(30deg, #fae1ef 12%, transparent 12.5%, transparent 87%, #fae1ef 87.5%, #fae1ef),
+        linear-gradient(150deg, #fae1ef 12%, transparent 12.5%, transparent 87%, #fae1ef 87.5%, #fae1ef);
+    background-size: 60px 104px;
+    background-position: 0 0, 0 0, 30px 52px, 30px 52px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-sizing: border-box;
+}
+
+/* Sidebars Pinned to Screen Edges */
+.sidebar {
+    position: absolute;
+    top: 20px;
+    bottom: 70px;
+    width: 110px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+    align-items: center;
+    z-index: 10;
+}
+.sidebar.left { left: 15px; }
+.sidebar.right { right: 15px; }
+
+/* Profile Editor Style Side Buttons */
+.pill-btn {
+    width: 95px;
+    height: 65px;
+    background: linear-gradient(to bottom, #ffffff 0%, #f4dceb 100%);
+    border: 3px solid #b8739f;
+    border-radius: 32px;
+    box-shadow: 0 4px 8px rgba(184, 115, 159, 0.25), inset 0 2px 3px rgba(255, 255, 255, 0.9);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    cursor: none !important;
+    transition: transform 0.1s ease, background 0.1s ease;
+    font-size: 1.5rem;
+}
+
+.pill-btn:hover {
+    transform: scale(1.08);
+    background: linear-gradient(to bottom, #ffffff 0%, #ffccee 100%);
+    border-color: #cc3382;
+}
+
+/* Secondary circular and specialty buttons */
+.circle-btn {
+    width: 55px;
+    height: 55px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #ffffff 0%, #fae1ef 100%);
+    border: 2px solid #b8739f; 
+    box-shadow: 0 3px 6px rgba(235,133,185,0.2), inset 0 1px 3px rgba(255,255,255,1);
+    display: flex; 
+    align-items: center; 
+    justify-content: center; 
+    cursor: none !important;
+    transition: transform 0.1s ease;
+    font-size: 1.2rem;
+}
+.circle-btn:hover { transform: scale(1.08); border-color: #cc3382; }
+
+.dashed-ring { 
+    border: 2px dashed #b8739f; 
+    background: linear-gradient(135deg, #fae1ef 0%, #f0cce2 100%); 
+}
+.help-icon { font-weight: bold; font-size: 1.2rem; color: #a86c8f; }
+
+.whistle-btn {
+    width: 50px;
+    height: 35px;
+    border-radius: 15px;
+    background: #d59bbd; 
+    border: 2px solid #ffffff; 
+    box-shadow: 0 3px 6px rgba(235,133,185,0.2); 
+    cursor: none !important;
+}
+
+/* Center Stage Area */
+.stage-center {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 0 110px;
+    z-index: 5;
+}
+
+/* Retro Profile Card */
+.profile-card {
+    background: #fff9fc;
+    border: 4px solid #ffffff;
+    border-radius: 20px;
+    padding: 25px 30px;
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    width: 100%;
+    max-width: 480px;
+    box-shadow: 0 15px 30px rgba(235, 133, 185, 0.3);
+}
+
+.avatar-box {
+    background: #fff0f6;
+    border-radius: 50%;
+    width: 85px;
+    height: 85px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 3px solid #cc3382;
+    flex-shrink: 0;
+}
+
+.avatar-icon { font-size: 2.6rem; }
+
+.info-box h2 {
+    margin: 0 0 5px 0;
+    color: #cc3382;
+    font-size: 1.5rem;
+}
+
+.creator-name {
+    margin: 0 0 8px 0;
+    font-size: 0.9rem;
+    color: #784865;
+}
+
+.bio-text {
+    margin: 0 0 12px 0;
+    font-size: 0.9rem;
+    color: #555;
+    line-height: 1.4;
+}
+
+.badge-row {
+    display: flex;
+    gap: 8px;
+}
+
+.profile-tag {
+    background: #f0cce2;
+    color: #784865;
+    font-size: 0.75rem;
+    padding: 3px 8px;
+    border-radius: 10px;
+    font-weight: bold;
+}
+
+/* Bottom Menu Toolbar */
+.bottom-toolbar {
+    position: absolute; 
+    bottom: 0; 
+    left: 0; 
+    width: 100%; 
+    height: 60px;
+    background: linear-gradient(to bottom, #fce4f3 0%, #ecc4de 100%);
+    border-top: 2px solid #ffffff; 
+    display: flex; 
+    justify-content: center; 
+    align-items: center; 
+    z-index: 20;
+    box-shadow: 0 -4px 10px rgba(235,133,185,0.15);
+}
+
+.profile-channel-container .menu-pill-btn {
+    padding: 8px 35px; 
+    border-radius: 20px;
+    background: linear-gradient(to bottom, #ffffff 0%, #c96096 100%);
+    border: 2px solid #cc3382; 
+    color: #ffffff; 
+    font-weight: bold; 
+    font-size: 0.95rem; 
+    font-family: 'Varela Round', sans-serif;
+    cursor: none !important;
+    text-shadow: 0 1px 2px #cc3382;
+    box-shadow: 0 4px 10px rgba(204, 51, 130, 0.2);
+}
+
+.profile-channel-container .menu-pill-btn:hover { 
+    background: linear-gradient(to bottom, #ffffff 0%, #f0f0f0 100%); 
+    color: #cc3382; 
+}
+
+/* --- Modal Popup Styles --- */
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(120, 72, 101, 0.4);
+    backdrop-filter: blur(4px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.modal-content {
+    background: #fff9fc;
+    border: 4px solid #ffffff;
+    border-radius: 20px;
+    padding: 30px;
+    width: 90%;
+    max-width: 320px;
+    box-shadow: 0 15px 30px rgba(235, 133, 185, 0.4);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+    font-family: 'Varela Round', sans-serif;
+    text-align: center;
+}
+
+.modal-content p {
+    color: #cc3382;
+    font-family: 'Varela Round', sans-serif;
+    font-size: 0.95rem;
+    line-height: 1.4;
+    margin: 0 0 15px 0;
+}
+
+.modal-close {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background: #f0cce2;
+    border: 2px solid #b8739f;
+    color: #784865;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    font-size: 1.1rem;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: none !important;
+}
+
+.modal-close:hover {
+    background: #cc3382;
+    color: #fff;
+}
+
+.modal-content h3 {
+    margin: 0 0 15px 0;
+    color: #cc3382;
+    font-size: 1.4rem;
+}
+
+.modal-image-box {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    background: #fff0f6;
+    border: 2px dashed #cc3382;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 15px;
+    overflow: hidden;
+}
+
+.modal-image-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+#modalImagePlaceholder {
+    color: #b8739f;
+    font-weight: bold;
+    font-size: 0.95rem;
+}

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Channel Menu</title>
+    <link href="https://googleapis.com" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- CRT Scanline Overlay -->
+    <div class="scanlines"></div>
+
+    <!-- Custom Hand Cursor -->
+    <div id="customCursor" class="custom-cursor">
+        <div class="cursor-pointer-icon"></div>
+    </div>
+
+    <!-- Top-Right Audio Toggle -->
+    <button id="audioToggle" class="audio-toggle-btn" onclick="toggleAudio()">🔊 Sound Off</button>
+
+    <!-- Main Menu Frame -->
+    <div class="menu-container">
+        <!-- Page Navigation Arrows -->
+        <button class="nav-arrow nav-left" onclick="switchPage(-1)">◀</button>
+        <button class="nav-arrow nav-right" onclick="switchPage(1)">▶</button>
+
+        <!-- 4x3 Channel Grid -->
+        <div id="channelsGrid" class="channels-grid"></div>
+
+        <!-- Bottom HUD Bar -->
+        <div class="bottom-bar">
+            <button class="bottom-btn logo-btn" onclick="openSystemOptions()" title="System Settings">
+                <span>Menu</span>
+            </button>
+
+            <div class="sd-card-icon" onclick="openSystemOptions()" title="SD Card Menu">
+                <span class="sd-label">CARD</span>
+            </div>
+
+            <div class="clock-container" onclick="updateClock()">
+                <div id="menuTime" class="time-display">12:00 <span class="ampm">AM</span></div>
+                <div id="menuDate" class="date-display">Fri 1/1</div>
+            </div>
+
+            <button class="bottom-btn message-btn" onclick="openMessageBoard()" title="Get in Touch">
+                ✉️
+            </button>
+        </div>
+    </div>
+
+    <!-- Channel & Message Modal -->
+    <div id="channelModal" class="menu-modal" onclick="if(event.target === this) closeModal()">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal()">×</button>
+            <div id="modalBody"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

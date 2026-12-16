@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Me Channel</title>
+    <!-- Link to external stylesheet -->
+    <link rel="stylesheet" href="about.css">
+</head>
+<body>
+
+    <!-- Custom Hand Cursor Element -->
+    <div id="customCursor" class="custom-cursor">
+        <div class="cursor-pointer-icon"></div>
+    </div>
+
+    <!-- Fullscreen Channel Container -->
+    <div class="profile-channel-container" id="channelContainer">
+        <!-- Content will be injected dynamically via about.js -->
+    </div>
+
+    <!-- Modal Popup Box -->
+    <div id="profileModal" class="modal-overlay" style="display: none;">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal()">×</button>
+            <h3 id="modalTitle">Button Title</h3>
+            <div class="modal-image-box">
+                <img id="modalImage" src="" alt="Popup Image" style="display: none;" />
+                <span id="modalImagePlaceholder">🖼️ Image Area</span>
+            </div>
+            <p id="modalDescription">Button description goes here.</p>
+        </div>
+    </div>
+
+    <!-- Link to external script -->
+    <script src="about.js"></script>
+</body>
+</html>
