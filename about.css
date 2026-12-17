@@ -5,8 +5,8 @@ html, body {
     width: 100%;
     height: 100%;
     overflow: hidden;
-    background-color: #fce8f2;
-    font-family: 'Varela Round', sans-serif;
+    background-color: #ffe6f0;
+    font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
     cursor: none;
 }
 
@@ -31,31 +31,25 @@ button, a, input, select {
     height: 100%;
     background: url('images/cursor.png') no-repeat center center;
     background-size: contain;
-    border: none;
-    border-radius: 0;
-    transform: none;
-    box-shadow: none;
 }
 
-/* Custom cursor hover state */
 .custom-cursor.hover-state .cursor-pointer-icon {
     background: url('images/cursor-hover.png') no-repeat center center;
     background-size: contain;
 }
 
-/* Main Profile Plaza / Channel Container */
+/* Main Profile Plaza / Channel Container (Matches index.html scanline screen) */
 .profile-channel-container {
     position: relative;
     width: 100vw;
     height: 100vh;
-    background-color: #fce8f2;
-    background-image: 
-        linear-gradient(30deg, #fae1ef 12%, transparent 12.5%, transparent 87%, #fae1ef 87.5%, #fae1ef),
-        linear-gradient(150deg, #fae1ef 12%, transparent 12.5%, transparent 87%, #fae1ef 87.5%, #fae1ef),
-        linear-gradient(30deg, #fae1ef 12%, transparent 12.5%, transparent 87%, #fae1ef 87.5%, #fae1ef),
-        linear-gradient(150deg, #fae1ef 12%, transparent 12.5%, transparent 87%, #fae1ef 87.5%, #fae1ef);
-    background-size: 60px 104px;
-    background-position: 0 0, 0 0, 30px 52px, 30px 52px;
+    background: repeating-linear-gradient(
+        to bottom,
+        #fff5f9,
+        #fff5f9 3px,
+        #ffe8f1 3px,
+        #ffe8f1 6px
+    );
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -66,7 +60,7 @@ button, a, input, select {
 .sidebar {
     position: absolute;
     top: 20px;
-    bottom: 70px;
+    bottom: 75px;
     width: 110px;
     display: flex;
     flex-direction: column;
@@ -74,63 +68,64 @@ button, a, input, select {
     align-items: center;
     z-index: 10;
 }
-.sidebar.left { left: 15px; }
-.sidebar.right { right: 15px; }
+.sidebar.left { left: 20px; }
+.sidebar.right { right: 20px; }
 
 /* Profile Editor Style Side Buttons */
 .pill-btn {
     width: 95px;
     height: 65px;
-    background: linear-gradient(to bottom, #ffffff 0%, #f4dceb 100%);
-    border: 3px solid #b8739f;
+    background: linear-gradient(180deg, #ffffff 0%, #ffd1e3 100%);
+    border: 3px solid #ff66a3;
     border-radius: 32px;
-    box-shadow: 0 4px 8px rgba(184, 115, 159, 0.25), inset 0 2px 3px rgba(255, 255, 255, 0.9);
+    box-shadow: 0 4px 10px rgba(214, 51, 132, 0.2), inset 0 2px 4px #ffffff;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    cursor: none !important;
-    transition: transform 0.1s ease, background 0.1s ease;
+    color: #9e1955;
+    transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
     font-size: 1.5rem;
 }
 
 .pill-btn:hover {
     transform: scale(1.08);
-    background: linear-gradient(to bottom, #ffffff 0%, #ffccee 100%);
-    border-color: #cc3382;
+    background: linear-gradient(180deg, #ffffff 0%, #ffb8d5 100%);
+    border-color: #ff3385;
+    box-shadow: 0 0 18px rgba(255, 51, 133, 0.55);
 }
 
-/* Secondary circular and specialty buttons */
+/* Secondary Circular Buttons */
 .circle-btn {
-    width: 55px;
-    height: 55px;
+    width: 60px;
+    height: 60px;
     border-radius: 50%;
-    background: linear-gradient(135deg, #ffffff 0%, #fae1ef 100%);
-    border: 2px solid #b8739f; 
-    box-shadow: 0 3px 6px rgba(235,133,185,0.2), inset 0 1px 3px rgba(255,255,255,1);
-    display: flex; 
-    align-items: center; 
-    justify-content: center; 
-    cursor: none !important;
-    transition: transform 0.1s ease;
-    font-size: 1.2rem;
+    background: linear-gradient(180deg, #ffffff 0%, #ffb8d5 100%);
+    border: 3px solid #ff66a3;
+    box-shadow: 0 4px 10px rgba(214, 51, 132, 0.22), inset 0 2px 4px #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #9e1955;
+    transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+    font-size: 1.35rem;
 }
-.circle-btn:hover { transform: scale(1.08); border-color: #cc3382; }
 
-.dashed-ring { 
-    border: 2px dashed #b8739f; 
-    background: linear-gradient(135deg, #fae1ef 0%, #f0cce2 100%); 
+.circle-btn:hover {
+    transform: scale(1.08);
+    border-color: #ff3385;
+    box-shadow: 0 0 18px rgba(255, 51, 133, 0.55);
 }
-.help-icon { font-weight: bold; font-size: 1.2rem; color: #a86c8f; }
 
-.whistle-btn {
-    width: 50px;
-    height: 35px;
-    border-radius: 15px;
-    background: #d59bbd; 
-    border: 2px solid #ffffff; 
-    box-shadow: 0 3px 6px rgba(235,133,185,0.2); 
-    cursor: none !important;
+.dashed-ring {
+    border: 3px dashed #ff66a3;
+    background: linear-gradient(180deg, #fff5f9 0%, #ffd6e7 100%);
+}
+
+.help-icon {
+    font-weight: bold;
+    font-size: 1.35rem;
+    color: #a61e5c;
 }
 
 /* Center Stage Area */
@@ -140,112 +135,122 @@ button, a, input, select {
     display: flex;
     justify-content: center;
     align-items: center;
-    padding: 0 110px;
+    padding: 0 120px;
     z-index: 5;
 }
 
-/* Retro Profile Card */
+/* Retro Profile Card (Matches index.html channel cards) */
 .profile-card {
-    background: #fff9fc;
-    border: 4px solid #ffffff;
-    border-radius: 20px;
-    padding: 25px 30px;
+    background: linear-gradient(180deg, #ffffff 0%, #ffe3ee 100%);
+    border: 4px solid #ff66a3;
+    border-radius: 28px;
+    padding: 28px 34px;
     display: flex;
     align-items: center;
-    gap: 25px;
+    gap: 26px;
     width: 100%;
-    max-width: 480px;
-    box-shadow: 0 15px 30px rgba(235, 133, 185, 0.3);
+    max-width: 520px;
+    box-shadow: 0 12px 28px rgba(214, 51, 132, 0.22), inset 0 3px 6px #ffffff;
 }
 
 .avatar-box {
-    background: #fff0f6;
+    background: #fff5f9;
     border-radius: 50%;
-    width: 85px;
-    height: 85px;
+    width: 92px;
+    height: 92px;
     display: flex;
     align-items: center;
     justify-content: center;
-    border: 3px solid #cc3382;
+    border: 4px solid #ff3385;
+    box-shadow: 0 4px 12px rgba(255, 51, 133, 0.25);
     flex-shrink: 0;
+    transition: transform 0.15s ease;
+}
+
+.avatar-box:hover {
+    transform: scale(1.05);
 }
 
 .avatar-icon { font-size: 2.6rem; }
 
 .info-box h2 {
     margin: 0 0 5px 0;
-    color: #cc3382;
-    font-size: 1.5rem;
+    color: #881349;
+    font-size: 1.65rem;
+    font-weight: 800;
 }
 
 .creator-name {
-    margin: 0 0 8px 0;
-    font-size: 0.9rem;
-    color: #784865;
+    margin: 0 0 10px 0;
+    font-size: 0.95rem;
+    color: #b8296b;
 }
 
 .bio-text {
-    margin: 0 0 12px 0;
-    font-size: 0.9rem;
-    color: #555;
-    line-height: 1.4;
+    margin: 0 0 14px 0;
+    font-size: 0.95rem;
+    color: #9e1955;
+    line-height: 1.45;
 }
 
 .badge-row {
     display: flex;
+    flex-wrap: wrap;
     gap: 8px;
 }
 
 .profile-tag {
-    background: #f0cce2;
-    color: #784865;
-    font-size: 0.75rem;
-    padding: 3px 8px;
-    border-radius: 10px;
-    font-weight: bold;
+    background: #ffffff;
+    border: 2px solid #f7a8c6;
+    color: #9e1955;
+    font-size: 0.78rem;
+    padding: 3px 10px;
+    border-radius: 12px;
+    font-weight: 700;
 }
 
-/* Bottom Menu Toolbar */
+/* Bottom Menu Toolbar (Matches index.html dock colors) */
 .bottom-toolbar {
-    position: absolute; 
-    bottom: 0; 
-    left: 0; 
-    width: 100%; 
-    height: 60px;
-    background: linear-gradient(to bottom, #fce4f3 0%, #ecc4de 100%);
-    border-top: 2px solid #ffffff; 
-    display: flex; 
-    justify-content: center; 
-    align-items: center; 
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 68px;
+    background: #ffd6e7;
+    border-top: 4px solid #ff66a3;
+    display: flex;
+    justify-content: center;
+    align-items: center;
     z-index: 20;
-    box-shadow: 0 -4px 10px rgba(235,133,185,0.15);
+    box-shadow: 0 -4px 12px rgba(214, 51, 132, 0.15);
 }
 
 .profile-channel-container .menu-pill-btn {
-    padding: 8px 35px; 
-    border-radius: 20px;
-    background: linear-gradient(to bottom, #ffffff 0%, #c96096 100%);
-    border: 2px solid #cc3382; 
-    color: #ffffff; 
-    font-weight: bold; 
-    font-size: 0.95rem; 
-    font-family: 'Varela Round', sans-serif;
-    cursor: none !important;
-    text-shadow: 0 1px 2px #cc3382;
-    box-shadow: 0 4px 10px rgba(204, 51, 130, 0.2);
+    padding: 10px 42px;
+    border-radius: 50px;
+    background: linear-gradient(180deg, #ff80b3 0%, #ff3385 100%);
+    border: 3px solid #d61a66;
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 1.05rem;
+    box-shadow: 0 4px 10px rgba(214, 51, 132, 0.28);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
 }
 
-.profile-channel-container .menu-pill-btn:hover { 
-    background: linear-gradient(to bottom, #ffffff 0%, #f0f0f0 100%); 
-    color: #cc3382; 
+.profile-channel-container .menu-pill-btn:hover {
+    transform: scale(1.06);
+    background: linear-gradient(180deg, #ffffff 0%, #ffd6e7 100%);
+    border-color: #ff66a3;
+    color: #a61e5c;
+    box-shadow: 0 0 18px rgba(255, 51, 133, 0.55);
 }
 
-/* --- Modal Popup Styles --- */
+/* --- Modal Popup Styles (Matches index.html modal) --- */
 .modal-overlay {
     position: fixed;
     inset: 0;
-    background: rgba(120, 72, 101, 0.4);
-    backdrop-filter: blur(4px);
+    background: rgba(70, 10, 35, 0.75);
+    backdrop-filter: blur(5px);
     display: flex;
     justify-content: center;
     align-items: center;
@@ -253,69 +258,63 @@ button, a, input, select {
 }
 
 .modal-content {
-    background: #fff9fc;
-    border: 4px solid #ffffff;
-    border-radius: 20px;
-    padding: 30px;
+    background: #fff0f6;
+    border: 5px solid #ff66a3;
+    border-radius: 30px;
+    padding: 32px;
     width: 90%;
-    max-width: 320px;
-    box-shadow: 0 15px 30px rgba(235, 133, 185, 0.4);
+    max-width: 360px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
     display: flex;
     flex-direction: column;
     align-items: center;
     position: relative;
-    font-family: 'Varela Round', sans-serif;
     text-align: center;
 }
 
+.modal-content h3 {
+    margin: 0 0 14px 0;
+    color: #881349;
+    font-size: 1.5rem;
+    font-weight: 800;
+}
+
 .modal-content p {
-    color: #cc3382;
-    font-family: 'Varela Round', sans-serif;
-    font-size: 0.95rem;
-    line-height: 1.4;
+    color: #a61e5c;
+    font-size: 0.98rem;
+    line-height: 1.45;
     margin: 0 0 15px 0;
 }
 
 .modal-close {
     position: absolute;
-    top: 15px;
-    right: 15px;
-    background: #f0cce2;
-    border: 2px solid #b8739f;
-    color: #784865;
-    width: 30px;
-    height: 30px;
+    top: 14px;
+    right: 14px;
+    z-index: 20; /* Keeps the X button clickable above any image or text */
+    background: linear-gradient(180deg, #ffffff 0%, #ffd6e7 100%);
+    border: 2px solid #ff66a3;
+    color: #a61e5c;
+    width: 34px;
+    height: 34px;
     border-radius: 50%;
     font-size: 1.1rem;
     font-weight: bold;
     display: flex;
     align-items: center;
     justify-content: center;
-    cursor: none !important;
-}
-
-.modal-close:hover {
-    background: #cc3382;
-    color: #fff;
-}
-
-.modal-content h3 {
-    margin: 0 0 15px 0;
-    color: #cc3382;
-    font-size: 1.4rem;
+    transition: transform 0.15s ease;
 }
 
 .modal-image-box {
     width: 100%;
-    height: 100%;
-    object-fit: contain;
-    background: #fff0f6;
-    border: 2px dashed #cc3382;
-    border-radius: 12px;
+    height: 220px; /* Fixed height instead of 100% so tall photos don't stretch the box */
+    background: #ffe3ee;
+    border: 3px solid #ff80b3;
+    border-radius: 16px;
     display: flex;
     align-items: center;
     justify-content: center;
-    margin-bottom: 15px;
+    margin-bottom: 16px;
     overflow: hidden;
 }
 
@@ -323,10 +322,11 @@ button, a, input, select {
     width: 100%;
     height: 100%;
     object-fit: cover;
+    display: block;
 }
 
 #modalImagePlaceholder {
-    color: #b8739f;
+    color: #b8296b;
     font-weight: bold;
     font-size: 0.95rem;
 }

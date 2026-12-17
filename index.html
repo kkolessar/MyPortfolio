@@ -1,62 +1,146 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Channel Menu</title>
-    <link href="https://googleapis.com" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pink Portfolio Console Menu</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <!-- CRT Scanline Overlay -->
-    <div class="scanlines"></div>
 
-    <!-- Custom Hand Cursor -->
-    <div id="customCursor" class="custom-cursor">
+<div id="customCursor" class="custom-cursor">
         <div class="cursor-pointer-icon"></div>
     </div>
 
-    <!-- Top-Right Audio Toggle -->
-    <button id="audioToggle" class="audio-toggle-btn" onclick="toggleAudio()">🔊 Sound Off</button>
+  <div class="console-screen">
+    <button class="page-arrow left" id="prev-page" title="Previous Page">◀</button>
+    <button class="page-arrow right" id="next-page" title="Next Page">▶</button>
 
-    <!-- Main Menu Frame -->
-    <div class="menu-container">
-        <!-- Page Navigation Arrows -->
-        <button class="nav-arrow nav-left" onclick="switchPage(-1)">◀</button>
-        <button class="nav-arrow nav-right" onclick="switchPage(1)">▶</button>
+    <div class="pages-viewport">
+      <div class="pages-track" id="pages-track">
+        <!-- Page 1 -->
+        <section class="channel-grid">
+        <div class="channel" 
+         data-title="About Me" 
+         data-icon="🎀"
+        data-desc="Welcome! Learn more about my background, creative philosophy, and multidisciplinary work across design, photography, and education."
+        data-action="Start"
+        data-url="about.html">
+         <div class="channel-art">🎀</div>
+        <span class="channel-label">About Me</span>
+          </div>
 
-        <!-- 4x3 Channel Grid -->
-        <div id="channelsGrid" class="channels-grid"></div>
 
-        <!-- Bottom HUD Bar -->
-        <div class="bottom-bar">
-            <button class="bottom-btn logo-btn" onclick="openSystemOptions()" title="System Settings">
-                <span>Menu</span>
-            </button>
+          <div class="channel" 
+               data-title="Graphic Design" 
+               data-icon="🎨"
+               data-desc="Explore brand identities, typography, editorial layouts, digital illustrations, and visual communication projects."
+               data-action="Start">
+            <div class="channel-art">🎨</div>
+            <span class="channel-label">Graphic Design</span>
+          </div>
 
-            <div class="sd-card-icon" onclick="openSystemOptions()" title="SD Card Menu">
-                <span class="sd-label">CARD</span>
-            </div>
+          <div class="channel" 
+               data-title="Photography" 
+               data-icon="📸"
+               data-desc="Browse curated photo series, portrait sessions, lighting studies, and visual storytelling snapshots."
+               data-action="Start">
+            <div class="channel-art">📸</div>
+            <span class="channel-label">Photography</span>
+          </div>
 
-            <div class="clock-container" onclick="updateClock()">
-                <div id="menuTime" class="time-display">12:00 <span class="ampm">AM</span></div>
-                <div id="menuDate" class="date-display">Fri 1/1</div>
-            </div>
+          <div class="channel" 
+               data-title="Teaching" 
+               data-icon="📚"
+               data-desc="Discover course syllabi, student project showcases, workshop resources, and teaching pedagogy."
+               data-action="Start">
+            <div class="channel-art">📚</div>
+            <span class="channel-label">Teaching</span>
+          </div>
 
-            <button class="bottom-btn message-btn" onclick="openMessageBoard()" title="Get in Touch">
-                ✉️
-            </button>
-        </div>
+          <!-- Empty Static Slots -->
+          <div class="channel empty"><div class="static-overlay"></div><span class="empty-logo">★</span></div>
+          <div class="channel empty"><div class="static-overlay"></div><span class="empty-logo">★</span></div>
+          <div class="channel empty"><div class="static-overlay"></div><span class="empty-logo">★</span></div>
+          <div class="channel empty"><div class="static-overlay"></div><span class="empty-logo">★</span></div>
+          <div class="channel empty"><div class="static-overlay"></div><span class="empty-logo">★</span></div>
+          <div class="channel empty"><div class="static-overlay"></div><span class="empty-logo">★</span></div>
+          <div class="channel empty"><div class="static-overlay"></div><span class="empty-logo">★</span></div>
+          <div class="channel empty"><div class="static-overlay"></div><span class="empty-logo">★</span></div>
+        </section>
+
+        <!-- Page 2 -->
+        <section class="channel-grid">
+          <div class="channel" 
+               data-title="Extras" 
+               data-icon="✨"
+               data-desc="Explore the behind the scenes of my website!"
+               data-action="Start">
+            <div class="channel-art">✨</div>
+            <span class="channel-label">Extras</span>
+          </div>
+
+          <div class="channel empty"><div class="static-overlay"></div><span class="empty-logo">★</span></div>
+          <div class="channel empty"><div class="static-overlay"></div><span class="empty-logo">★</span></div>
+          <div class="channel empty"><div class="static-overlay"></div><span class="empty-logo">★</span></div>
+          <div class="channel empty"><div class="static-overlay"></div><span class="empty-logo">★</span></div>
+          <div class="channel empty"><div class="static-overlay"></div><span class="empty-logo">★</span></div>
+          <div class="channel empty"><div class="static-overlay"></div><span class="empty-logo">★</span></div>
+          <div class="channel empty"><div class="static-overlay"></div><span class="empty-logo">★</span></div>
+          <div class="channel empty"><div class="static-overlay"></div><span class="empty-logo">★</span></div>
+          <div class="channel empty"><div class="static-overlay"></div><span class="empty-logo">★</span></div>
+          <div class="channel empty"><div class="static-overlay"></div><span class="empty-logo">★</span></div>
+          <div class="channel empty"><div class="static-overlay"></div><span class="empty-logo">★</span></div>
+        </section>
+      </div>
     </div>
 
-    <!-- Channel & Message Modal -->
-    <div id="channelModal" class="menu-modal" onclick="if(event.target === this) closeModal()">
-        <div class="modal-content">
-            <button class="modal-close" onclick="closeModal()">×</button>
-            <div id="modalBody"></div>
-        </div>
-    </div>
+    <!-- Curved Bottom Dock -->
+    <footer class="bottom-dock">
+      <svg class="dock-curve" viewBox="0 0 1440 160" preserveAspectRatio="none">
+        <path d="M0,20 L210,20 C270,20 290,95 360,95 L1080,95 C1150,95 1170,20 1230,20 L1440,20 L1440,160 L0,160 Z" fill="#ffd6e7"/>
+        <path d="M0,20 L210,20 C270,20 290,95 360,95 L1080,95 C1150,95 1170,20 1230,20 L1440,20" fill="none" stroke="#ff66a3" stroke-width="5"/>
+      </svg>
 
-    <script src="script.js"></script>
+      <div class="dock-content">
+        <div class="dock-left">
+          <button class="round-btn" id="settings-btn" title="System Options">
+            <span class="btn-subtext">OPTIONS</span>
+          </button>
+          <div class="sd-slot" title="Memory Card">CARD</div>
+        </div>
+
+        <div class="dock-center">
+          <div class="page-dots" id="page-dots">
+            <span class="dot active"></span>
+            <span class="dot"></span>
+          </div>
+          <div id="time">12:00 PM</div>
+          <div id="date">Wed 12/16</div>
+        </div>
+
+        <div class="dock-right">
+          <button class="round-btn" id="mail-btn" title="Contact Me!">✉️</button>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Channel Modal -->
+    <div class="modal-overlay" id="channel-modal">
+      <div class="modal-window">
+        <div class="modal-banner">
+          <div id="modal-icon" class="modal-icon"></div>
+          <h2 id="modal-title">Channel Title</h2>
+          <p id="modal-desc">Channel description goes here.</p>
+        </div>
+        <div class="modal-actions">
+          <button class="pill-btn" id="close-modal">Menu</button>
+          <button class="pill-btn primary" id="start-channel">Start</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
 </body>
 </html>

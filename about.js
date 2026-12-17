@@ -103,8 +103,8 @@ function openModal(title, description, imageSrc) {
 function openConnectModal() {
     document.getElementById('modalTitle').innerText = "Connect With Me";
     document.getElementById('modalDescription').innerHTML = `
-        <p style="color:#cc3382; font-family:'Varela Round'; margin-bottom:20px; font-size:15px;">
-           <a href="https://www.linkedin.com/in/kristen-kolessar-3351261bb/" target="_blank" style="color:#cc3382; font-weight:bold; text-decoration:underline;">Visit my LinkedIn Profile</a>
+        <p style="color:#a61e5c; margin-bottom:16px; font-size:15px;">
+           <a href="https://linkedin.com" target="_blank" style="color:#d61a66; font-weight:bold; text-decoration:underline;">Visit my LinkedIn Profile</a>
         </p>
     `;
     
@@ -122,11 +122,11 @@ function openConnectModal() {
 function openContactModal() {
     document.getElementById('modalTitle').innerText = "Get in Touch";
     document.getElementById('modalDescription').innerHTML = `
-        <p style="color:#cc3382; font-family:'Varela Round'; margin-bottom:20px; font-size:15px;">
+        <p style="color:#a61e5c; margin-bottom:16px; font-size:15px;">
             Want to send an email? Reach out to me directly at:
         </p>
-        <div style="background:#fff0f6; padding:12px 20px; border-radius:12px; border:2px dashed #cc3382; display:inline-block; margin-bottom:15px;">
-            <a href="mailto:kolessarkristen@gmail.com" style="color:#cc3382; font-weight:bold; font-size:16px; text-decoration:none;">kolessarkristen@gmail.com</a>
+        <div style="background:#ffe3ee; padding:12px 20px; border-radius:14px; border:2px dashed #ff66a3; display:inline-block; margin-bottom:10px;">
+            <a href="mailto:kolessarkristen@gmail.com" style="color:#881349; font-weight:bold; font-size:16px; text-decoration:none;">kolessarkristen@gmail.com</a>
         </div>
     `;
     
@@ -139,8 +139,4 @@ function openContactModal() {
     if (imageBox) imageBox.style.display = 'none';
     
     document.getElementById('profileModal').style.display = 'flex';
-}
-
-function closeModal() {
-    document.getElementById('profileModal').style.display = 'none';
 }
